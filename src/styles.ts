@@ -1,0 +1,153 @@
+import { StyleSheet, Dimensions, Platform } from 'react-native';
+
+const { width, height } = Dimensions.get('window');
+
+export default StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#000' },
+  backgroundImage: {
+    ...StyleSheet.absoluteFillObject,
+    width,
+    height,
+    opacity: 0.6,
+  },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.2)',
+  },
+  safeArea: { flex: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: Platform.OS === 'android' ? 40 : 10,
+    marginBottom: 10,
+    zIndex: 100,
+  },
+  headerCover: { width: 50, height: 50, borderRadius: 8, marginRight: 15 },
+  headerInfo: { flex: 1 },
+  headerTitle: { color: 'white', fontSize: 16, fontWeight: '700' },
+  headerArtist: {
+    color: 'rgba(255,255,255,0.6)',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  headerIcons: { flexDirection: 'row' },
+  middleContainer: { flex: 1, position: 'relative', marginBottom: 10 },
+  maskedView: { flex: 1 },
+  contentContainer: {
+    paddingTop: height * 0.35,
+    paddingBottom: height * 0.5,
+  },
+  floatingControls: {
+    position: 'absolute',
+    bottom: 0,
+    left: 20,
+    right: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    zIndex: 20,
+    pointerEvents: 'box-none',
+  },
+  bottomSection: {
+    paddingHorizontal: 25,
+    paddingBottom: 20,
+    justifyContent: 'flex-end',
+    zIndex: 30,
+  },
+  sliderContainer: {
+    width: '100%',
+    height: 40,
+    marginBottom: -10,
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  mainSlider: {
+    width: '110%',
+    height: 40,
+    alignSelf: 'center',
+  },
+  timeRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+  },
+  timeText: { color: 'rgba(255,255,255,0.5)', fontSize: 11, fontWeight: '600' },
+  controlsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 25,
+  },
+  playPauseButton: {
+    marginHorizontal: 40,
+  },
+  volumeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  volumeSliderContainer: {
+    flex: 1,
+    marginHorizontal: 10,
+    height: 30,
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  volumeSlider: {
+    width: '112%',
+    height: 30,
+    alignSelf: 'center',
+  },
+  footerIcons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 30,
+  },
+  activeFooterIconCtx: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    justifyContent: 'flex-end',
+    paddingBottom: height * 0.28,
+    paddingLeft: 20,
+  },
+  menuPopup: {
+    width: 250,
+    backgroundColor: 'rgba(35,35,35,0.95)',
+    borderRadius: 14,
+    paddingVertical: 5,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 15,
+  },
+  menuText: {
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: '500',
+    marginLeft: 10,
+  },
+  menuTextRow: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  menuDivider: {
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    marginHorizontal: 15,
+  },
+});
